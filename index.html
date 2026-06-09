@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>COROVISH Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    header {
+      background-image: url('assets/header-rov-clear.jpg');
+      background-size: 100% auto;
+      background-position: top center;
+      background-repeat: no-repeat;
+      color: white;
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+    .highlight {
+      background: #003366;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      overflow: hidden;
+      height: 2em;
+    }
+    .slide-text {
+      display: flex;
+      flex-direction: column;
+      animation: slideText 12s linear infinite;
+    }
+    .slide-text div {
+      padding: 0.5em 0;
+    }
+    @keyframes slideText {
+      0% { transform: translateY(0%); }
+      25% { transform: translateY(-100%); }
+      50% { transform: translateY(-200%); }
+      75% { transform: translateY(-300%); }
+      100% { transform: translateY(0%); }
+    }
+    .horizontal-menu {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      background: #e0f0ff;
+      padding: 1rem;
+      border-bottom: 1px solid #ccc;
+    }
+    .horizontal-menu button {
+      padding: 0.5rem 1rem;
+      background: #003366;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .popup {
+      display: none;
+      position: fixed;
+      top: 6rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      border: 1px solid #003366;
+      padding: 1rem;
+      width: 300px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+    .popup h3 {
+      margin-top: 0;
+    }
+    .vertical-menu-button {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: #003366;
+      color: white;
+      padding: 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+  </style>
+</head>
+<body>
+  <div class="vertical-menu-button" onclick="togglePopup('popupMenu')">
+    &#8942;
+  </div>
+
+  <header>
+    <img src="assets/logo_corovish.png" alt="Logo COROVISH" class="logo" />
+    <h1>COROVISH Interactive Dashboard</h1>
+    <p>Nuclear-Powered DIY ROV for Monitoring Mining Impacts on Coral Reefs and Marine Ecosystem Health</p>
+  </header>
+
+  <div class="highlight">
+    <div class="slide-text">
+      <div>Monitoring Isotop Radioaktif & Logam Berat</div>
+      <div>Konservasi Terumbu Karang Raja Ampat</div>
+      <div>Dashboard Real-Time & Edukasi Publik</div>
+      <div>Teknologi Nuklir Aman & Inovatif</div>
+    </div>
+  </div>
+
+  <div class="horizontal-menu">
+    <button onclick="togglePopup('popupLayanan')">Layanan</button>
+    <button onclick="togglePopup('popupFitur')">Fitur Monitoring</button>
+    <button onclick="togglePopup('popupHasil')">Hasil Monitoring</button>
+  </div>
+
+  <section class="intro">
+    <h2>Latar Belakang</h2>
+    <p>
+      Eksploitasi pertambangan nikel di Raja Ampat dapat menyebabkan kerusakan pada terumbu karang dan ekosistem laut. 
+      Jika pencemaran terus berlangsung tanpa identifikasi dini, maka ekosistem akan rusak, ikan terpapar logam berat 
+      dan polip karang mati. Teknologi nuklir dapat membantu memantau dan melindungi ekosistem ini.
+    </p>
+  </section>
+
+  <section class="features">
+    <h2>Fitur Monitoring COROVISH</h2>
+    <ul>
+      <li>Deteksi logam berat & isotop radioaktif</li>
+      <li>Analisis radiokarbon dan tracer isotop</li>
+      <li>Sensor kualitas air & CTD</li>
+      <li>Kamera bawah laut & sonar akustik</li>
+      <li>Dashboard web realtime</li>
+    </ul>
+  </section>
+
+  <section class="realtime">
+    <h2>Data Monitoring Real-Time</h2>
+    <div class="monitor-box">
+      <p>Kadar Logam Berat: <strong>---</strong></p>
+      <p>Isotop Radioaktif: <strong>---</strong></p>
+      <p>Suhu Air: <strong>---</strong></p>
+      <p>DO & pH: <strong>---</strong></p>
+    </div>
+  </section>
+
+  <section class="education">
+    <h2>Edukasi Publik</h2>
+    <p>
+      COROVISH tidak hanya berfokus pada alat monitoring, tetapi juga menjadi sarana edukasi bagi masyarakat tentang 
+      pentingnya konservasi laut dan pemanfaatan teknologi nuklir yang aman dan bermanfaat.
+    </p>
+  </section>
+
+  <footer>
+    <h3>Hubungi Kami</h3>
+    <div class="footer-info">
+      <div>
+        <strong>Alamat:</strong><br />
+        Jl. Teknik Kimia, Kampus ITS Sukolilo, Surabaya, Jawa Timur, Indonesia
+      </div>
+      <div>
+        <strong>Email:</strong><br />
+        <a href="auliaawalul@student.ppns.ac.id">auliaawalul@student.ppns.ac.id</a>
+      </div>
+      <div>
+        <strong>Narahubung:</strong><br />
+        Yusuf (+62 812-3456-7890)<br />
+        Aulia, Raisha, Adit
+      </div>
+      <div>
+        <strong>Tentang & Layanan:</strong><br />
+        COROVISH menyediakan layanan pemantauan laut, konservasi ekosistem, edukasi lingkungan, dan kolaborasi penelitian.
+      </div>
+    </div>
+    <p style="margin-top: 2rem;">© 2025 COROVISH. Tim Peneliti Inovasi Nuklir & Lingkungan.</p>
+  </footer>
+
+  <div class="popup" id="popupMenu">
+    <h3>Menu Website</h3>
+    <button onclick="togglePopup('popupLayanan')">Layanan</button>
+    <button onclick="togglePopup('popupFitur')">Fitur Monitoring</button>
+    <button onclick="togglePopup('popupHasil')">Hasil Monitoring</button>
+  </div>
+
+  <div class="popup" id="popupLayanan">
+    <h3>Layanan Website COROVISH</h3>
+    <p>• Informasi publik<br />• Pemantauan ekosistem<br />• Edukasi konservasi<br />• Akses hasil penelitian</p>
+    <button onclick="togglePopup('popupLayanan')">Tutup</button>
+  </div>
+
+  <div class="popup" id="popupFitur">
+    <h3>Fitur Monitoring COROVISH</h3>
+    <p>Monitoring isotop radioaktif, kualitas air, suhu, DO, pH, serta dokumentasi sonar dan kamera bawah laut secara real-time.</p>
+    <button onclick="togglePopup('popupFitur')">Tutup</button>
+  </div>
+
+  <div class="popup" id="popupHasil">
+    <h3>Hasil Monitoring COROVISH</h3>
+    <p>(Placeholder hasil pengukuran – dapat diisi data aktual seperti grafik, tabel atau integrasi IoT)</p>
+    <button onclick="togglePopup('popupHasil')">Tutup</button>
+  </div>
+
+  <script>
+    function togglePopup(id) {
+      const popup = document.getElementById(id);
+      popup.style.display = popup.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>
